@@ -1,0 +1,58 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<StudentInformation.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Student Enrollment";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Student Enrollments</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Enroll Student</a>
+</div>
+
+<div class="gs-management-card">
+    <table class="table gs-table mb-0">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>School Year</th>
+                <th>Grade</th>
+                <th>Semester</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@item.Student?.LastName, @item.Student?.FirstName</td>
+                    <td>
+                        <span class="text-info fw-bold">@item.Subject?.SubjectCode</span>
+                        <br />
+                        <small class="text-muted">@item.Subject?.Title</small>
+                    </td>
+                    <td>
+                        <span class="gs-badge">1st Semester 2026</span>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a asp-action="Edit" asp-route-id="@item.EnrollmentId" class="action-btn btn-edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.EnrollmentId" class="action-btn btn-details">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.EnrollmentId" class="action-btn btn-delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

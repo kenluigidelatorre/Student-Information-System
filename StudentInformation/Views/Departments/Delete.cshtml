@@ -1,0 +1,19 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model StudentInformation.Models.Department
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow border-3">
+        <h3><i class="bi bi-trash"></i> Delete Department?</h3>
+        <p>Warning: Deleting <strong>@Model.Name</strong> may affect linked Courses and Students.</p>
+        <hr />
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="DepartmentId" />
+            <button type="submit" class="btn btn-danger px-4">Confirm Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

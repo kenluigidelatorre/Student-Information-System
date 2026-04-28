@@ -1,0 +1,39 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<StudentInformation.Models.Department>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Department Management</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add New Dept</a>
+</div>
+
+<div class="gs-management-card">
+    <table class="table gs-table mb-0">
+        <thead>
+            <tr>
+                <th>Department Name</th>
+                <th>Code</th>
+                <th>Office</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@item.Name</td>
+                    <td><span class="gs-badge">@item.DepartmentCode</span></td>
+                    <td><i class="bi bi-geo-alt text-info"></i> @item.Office</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.DepartmentId" class="action-btn btn-edit"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Details" asp-route-id="@item.DepartmentId" class="action-btn btn-details"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Delete" asp-route-id="@item.DepartmentId" class="action-btn btn-delete"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

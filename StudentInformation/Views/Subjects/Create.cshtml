@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model StudentInformation.Models.Subject
+
+@{
+    ViewData["Title"] = "Create Subject";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Add New Subject</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="SubjectCode" class="form-label fw-bold"></label>
+                            <input asp-for="SubjectCode" class="form-control" placeholder="e.g. IPT101" />
+                            <span asp-validation-for="SubjectCode" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-bold">Subject Title</label>
+                            <input asp-for="Title" class="form-control" placeholder="e.g. Integrative Programming" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Units" class="form-label fw-bold"></label>
+                            <input asp-for="Units" class="form-control" type="number" />
+                            <span asp-validation-for="Units" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="InstructorId" class="form-label fw-bold">Assign Instructor</label>
+                            <select asp-for="InstructorId" class="form-select" asp-items="ViewBag.InstructorId">
+                                <option value="">-- Select Instructor --</option>
+                            </select>
+                            <span asp-validation-for="InstructorId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success w-100">Save Subject</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Back to List</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

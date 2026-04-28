@@ -1,0 +1,55 @@
+﻿@model IEnumerable<StudentInformation.Models.Student>
+
+@{
+    ViewData["Title"] = "Student";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Student Management</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add New Student</a>
+</div>
+
+<div class="gs-card">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead>
+                <tr class="text-muted-custom">
+                    <th>Name</th>
+                    <th>Sex</th>
+                    <th>Course</th>
+                    <th>Email</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.LastName, @item.MiddleName, @item.FirstName</td>
+                        <td>
+                            @if (item.Sex == "Male")
+                            {
+                                <i class="bi bi-gender-male text-info"></i>
+                            }
+                            else
+                            {
+
+                                <i class="bi bi-gender-female text-danger"></i>
+                            }
+                            @item.Sex
+                        </td>
+                        <td><span class="badge bg-secondary">@item.Course?.CourseCode</span></td>
+                        <td class="text-muted-custom">@item.Email</td>
+                        <td class="text-center">
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a asp-action="Edit" asp-route-id="@item.StudentId" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Details" asp-route-id="@item.StudentId" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.StudentId" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model StudentInformation.Models.Course
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow">
+        <h3>Are you sure?</h3>
+        <p>You are about to delete: <strong>@Model.Title (@Model.CourseCode)</strong></p>
+        <hr />
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="CourseId" />
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

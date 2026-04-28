@@ -1,0 +1,23 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model StudentInformation.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Record";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow">
+        <h3><i class="bi bi-exclamation-triangle-fill"></i> Are you sure?</h3>
+        <p>This will permanently remove <strong>@Model.LastName, @Model.FirstName</strong> from the system.</p>
+        <hr>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="StudentId" />
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel and Go Back</a>
+        </form>
+    </div>
+</div>
